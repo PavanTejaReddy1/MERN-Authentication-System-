@@ -88,10 +88,8 @@ app.post("/createUser", async (req, res, next)=>{
 app.post("/userLogin", async (req, res, next)=>{
     try {
         const {email, password} = req.body;
-        console.log(email, password)
 
         const user = await User.findOne({email});
-        console.log(user);
 
         if(!user) {
             return res.err(400, "user not found")

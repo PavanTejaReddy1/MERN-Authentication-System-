@@ -2,30 +2,26 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 export default function Logout() {
-    const navigate = useNavigate();
-    
-    function logout() {
-        localStorage.removeItem("token");
-        
-        toast.success("Logout successful.", {
-            position: "top-right",
-            autoClose: 2000,
-            hideProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-            theme: "dark",
-        });
+  const navigate = useNavigate();
 
-        setTimeout(()=>{
-            navigate("/login");
-        }, 1000);
-    }
+  function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("userName");
+
+    toast.success("Logged out successfully", {
+      theme: "dark",
+      autoClose: 1500,
+    });
+
+    setTimeout(() => navigate("/login"), 1000);
+  }
 
   return (
-    <div>
-        <button class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded absolute right-10 top-10" onClick={logout}>Log out</button> 
-    </div>
-  )
+    <button
+      onClick={logout}
+      className="absolute top-6 right-6 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md shadow transition"
+    >
+      Logout
+    </button>
+  );
 }

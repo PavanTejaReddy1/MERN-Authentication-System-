@@ -1,3 +1,20 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.auth-input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background-color: #020617;
+  border: 1px solid #1f2937;
+  color: white;
+}
+
+.auth-input::placeholder {
+  color: #9ca3af;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
